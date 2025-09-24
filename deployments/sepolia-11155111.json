@@ -1,0 +1,14 @@
+{
+  "network": {
+    "name": "sepolia",
+    "chainId": "11155111"
+  },
+  "timestamp": "2025-09-23T09:06:02.714Z",
+  "addresses": {
+    "marketplace": "0x1ce9370f9fF9d66577508578Ef6DcAA07aE1beC8",
+    "collectionFactory": "0xa03Ae601a5e5b5cFC60228A18ae385453cC044B5",
+    "airdropContract": "0x46B8833CCe31ef4B38A2610F60ED0fE3C4644288",
+    "sampleCollection": "0x1C4d88F8290a8c52c880f3f0664466b43BC88061",
+    "fractionalNFT": "0xA5Fe89e65356Ea2cb53A3527e248E150B4F2741f"
+  }
+}

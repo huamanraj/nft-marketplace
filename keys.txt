@@ -1,0 +1,106 @@
+Compiled 32 Solidity files successfully (evm target: paris).
+🚀 Starting NFT Marketplace deployment...
+
+Deploying contracts with account: 0x541C2a4304dB6015E8B3740150Eacab7B1486F95
+Account balance: 0.13174014 ETH
+
+📦 Deploying NFTMarketplace...
+✅ NFTMarketplace deployed to: 0x1ce9370f9fF9d66577508578Ef6DcAA07aE1beC8
+   Transaction hash: 0x5ea4bae1898ef3ecd542bc50728d43951bccd2e263ddc43b7f2f3aed56d0caa1
+
+📦 Deploying CollectionFactory...
+✅ CollectionFactory deployed to: 0xa03Ae601a5e5b5cFC60228A18ae385453cC044B5
+   Transaction hash: 0xaaf6fa185e3273a19164be77a466668de120a62ed9c090e8cafc7099207d8789
+
+📦 Deploying AirdropContract...
+✅ AirdropContract deployed to: 0x46B8833CCe31ef4B38A2610F60ED0fE3C4644288
+   Transaction hash: 0x612b161f9d759079f71be5bae75ef2df5298f6e5ad52cc576ba7f3d9f6a3e401
+
+📦 Deploying sample NFTCollection...
+✅ Sample NFTCollection deployed to: 0x1C4d88F8290a8c52c880f3f0664466b43BC88061
+   Transaction hash: 0xc38e07f3d889f488a6775c92d06c5e9cbe3a0915516d4f4742f8a7afcf2c84fd
+
+⚙️  Configuring marketplace settings...
+✅ Royalty set for sample collection (5%)
+✅ Public minting enabled for sample collection
+
+📦 Deploying sample FractionalNFT...
+✅ Sample FractionalNFT deployed to: 0xA5Fe89e65356Ea2cb53A3527e248E150B4F2741f
+   Transaction hash: 0xda4c778dae420e7dcd43896ed4021aae32aed8362e477576f896b012e7556574
+
+🔍 Verifying contract interactions...
+✅ Marketplace platform fee: 250 (2.5%)
+✅ Factory deployment fee: 0.01 ETH
+✅ Sample collection max supply: 10000
+
+🎉 Deployment completed successfully!
+============================================================
+DEPLOYMENT SUMMARY
+📦 Deploying sample FractionalNFT...
+✅ Sample FractionalNFT deployed to: 0xA5Fe89e65356Ea2cb53A3527e248E150B4F2741f
+   Transaction hash: 0xda4c778dae420e7dcd43896ed4021aae32aed8362e477576f896b012e7556574
+
+🔍 Verifying contract interactions...
+✅ Marketplace platform fee: 250 (2.5%)
+✅ Factory deployment fee: 0.01 ETH
+✅ Sample collection max supply: 10000
+
+🎉 Deployment completed successfully!
+============================================================
+DEPLOYMENT SUMMARY
+✅ Sample FractionalNFT deployed to: 0xA5Fe89e65356Ea2cb53A3527e248E150B4F2741f
+   Transaction hash: 0xda4c778dae420e7dcd43896ed4021aae32aed8362e477576f896b012e7556574
+
+🔍 Verifying contract interactions...
+✅ Marketplace platform fee: 250 (2.5%)
+✅ Factory deployment fee: 0.01 ETH
+✅ Sample collection max supply: 10000
+
+🎉 Deployment completed successfully!
+============================================================
+DEPLOYMENT SUMMARY
+   Transaction hash: 0xda4c778dae420e7dcd43896ed4021aae32aed8362e477576f896b012e7556574
+
+🔍 Verifying contract interactions...
+✅ Marketplace platform fee: 250 (2.5%)
+✅ Factory deployment fee: 0.01 ETH
+✅ Sample collection max supply: 10000
+
+🎉 Deployment completed successfully!
+============================================================
+DEPLOYMENT SUMMARY
+🔍 Verifying contract interactions...
+✅ Marketplace platform fee: 250 (2.5%)
+✅ Factory deployment fee: 0.01 ETH
+✅ Sample collection max supply: 10000
+
+🎉 Deployment completed successfully!
+============================================================
+DEPLOYMENT SUMMARY
+============================================================
+🎉 Deployment completed successfully!
+============================================================
+DEPLOYMENT SUMMARY
+============================================================
+============================================================
+DEPLOYMENT SUMMARY
+============================================================
+NFTMarketplace: 0x1ce9370f9fF9d66577508578Ef6DcAA07aE1beC8
+============================================================
+NFTMarketplace: 0x1ce9370f9fF9d66577508578Ef6DcAA07aE1beC8
+NFTMarketplace: 0x1ce9370f9fF9d66577508578Ef6DcAA07aE1beC8
+CollectionFactory: 0xa03Ae601a5e5b5cFC60228A18ae385453cC044B5
+AirdropContract: 0x46B8833CCe31ef4B38A2610F60ED0fE3C4644288
+Sample NFTCollection: 0x1C4d88F8290a8c52c880f3f0664466b43BC88061
+Sample FractionalNFT: 0xA5Fe89e65356Ea2cb53A3527e248E150B4F2741f
+============================================================
+Deployment data saved to: C:\Users\amanr\OneDrive\Desktop\fixl\web3\nft-marketplace-v2\deployments\sepolia-11155111.json
+
+💾 Deployment addresses saved to deployments.json
+
+🔗 Next steps:
+1. Verify contracts on Etherscan (if on mainnet/testnet)
+2. Update frontend configuration with contract addresses
+3. Test contract interactions
+4. Set up proper access controls for production
+PS C:\Users\amanr\OneDrive\Desktop\fixl\web3\nft-marketplace-v2>
