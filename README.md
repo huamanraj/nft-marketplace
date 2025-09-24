@@ -1,57 +1,136 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+### NFT Marketplace v2
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+Modern full‑stack Web3 application for creating ERC‑721 collections, minting NFTs, listing/buying on a marketplace, simple auctions (demo), batch airdrops, and a basic fractionalization example. Contracts are written with Hardhat and OpenZeppelin. Frontend is Next.js 15 with Tailwind UI.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+---
 
-## Project Overview
+## Features
+- **Create collections**: Deploy ERC‑721 collections with name, symbol, max supply, and mint price via `CollectionFactory`.
+- **Minting**: Public or owner mint, IPFS uploads via Pinata, tokenURI metadata.
+- **Marketplace**: List and buy flow; simple auction stubs for demo/testing.
+- **Airdrop**: Batch transfer helper using `AirdropContract`.
+- **Fractionalization (demo)**: Example `FractionalNFT` contract and flow.
+- **Sepolia + Local**: Preconfigured for Sepolia testnet; easy local development on Hardhat.
 
-This example project includes:
+## Tech Stack
+- Smart contracts: Solidity 0.8.28, Hardhat, OpenZeppelin
+- Frontend: Next.js 15, React 19, Tailwind CSS 4, Ethers v6
+- Storage: IPFS via Pinata
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+## Monorepo Layout
+- `contracts/` — Solidity sources (`collections/`, `factory/`, `marketplace/`, `utils/`, `fractionalization/`)
+- `artifacts/` — Build artifacts (auto‑generated)
+- `typechain-types/` — Typechain typings (auto‑generated)
+- `scripts/deploy.ts` — One‑shot deploy script (marketplace, factory, airdrop, sample collection, optional fractional)
+- `deployments/` — Saved deployment addresses per network
+- `frontend/` — Next.js app and ABIs
 
-## Usage
+## Prerequisites
+- Node.js ≥ 20
+- PNPM/Yarn/NPM (any) and Git
+- MetaMask (for interacting via browser)
 
-### Running Tests
+## Install
+```bash
+# from repo root
+pnpm install  # or npm install / yarn
 
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
+# frontend deps
+cd frontend && pnpm install  # or npm / yarn
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+## Environment Variables (Frontend)
+Copy `frontend/env.example` → `frontend/.env.local` and fill values:
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
+- **NEXT_PUBLIC_PINATA_API_KEY**: your Pinata API key
+- **NEXT_PUBLIC_PINATA_SECRET_API_KEY**: your Pinata secret
+- **NEXT_PUBLIC_IPFS_GATEWAY**: optional custom gateway, e.g. 
+
+
+## Develop Locally
+1) Start Hardhat node
+```bash
+pnpm hardhat node
 ```
 
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+2) In another terminal, deploy contracts to localhost
+```bash
+pnpm hardhat run scripts/deploy.ts --network localhost
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+3) Start the frontend
+```bash
+cd frontend
+pnpm dev
+# open http://localhost:3000
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+4) Connect MetaMask to Hardhat (chainId 31337) and use the UI:
+- Create a collection, enable public mint
+- Mint NFTs (uploads to IPFS via Pinata)
+- View in `Collections` or `Marketplace → My NFTs`
+- List and buy (demo flows)
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+## Deploy to Sepolia
+Configure your RPC URL and private key securely. The sample `hardhat.config.ts` contains placeholders; prefer environment variables.
+
+```ts
+// hardhat.config.ts (suggested)
+import 'dotenv/config'
+
+sepolia: {
+  url: process.env.SEPOLIA_RPC_URL!,
+  accounts: [process.env.SEPOLIA_DEPLOYER_KEY!],
+}
 ```
+
+Then deploy:
+```bash
+pnpm hardhat run scripts/deploy.ts --network sepolia
+```
+
+Deployment outputs are saved to `deployments/sepolia-11155111.json`. Update `frontend/src/context/Web3Context.js` addresses to match.
+
+## Frontend Scripts
+From `frontend/`:
+```bash
+pnpm dev     # run locally (Next.js 15 with Turbopack)
+pnpm build   # production build
+pnpm start   # start production server
+pnpm lint    # lint
+```
+
+## Common Flows
+- **Create Collection**: pay factory `deploymentFee`, set max supply and mint price.
+- **Enable Public Mint**: toggle on your collection.
+- **Mint NFT**: upload image+metadata to IPFS, confirm transaction with mint price.
+- **List/Buy**: list owned token with price; buy from marketplace view.
+- **Airdrop**: batch transfer using `AirdropContract` (ensure approvals/ownership).
+- **Fractionalize (demo)**: deploy `FractionalNFT`, transfer an ERC‑721 into it, explore buyout/redeem patterns.
+
+## ABIs
+Frontend ABIs are under `frontend/src/abi/`. Contracts include:
+- `NFTMarketplace.json`
+- `CollectionFactory.json`
+- `AirdropContract.json`
+- `NFTCollection.json`
+- `FractionalNFT.json`
+
+## Troubleshooting
+- **Unsupported network**: Switch wallet to Sepolia or Hardhat 31337.
+- **Wrong addresses**: Redeploy and update `CONTRACT_ADDRESSES` in the frontend.
+- **IPFS images not showing**: Verify metadata `image` and gateway URL.
+- **BigNumberish/decimals**: Use `ethers.parseEther('0.01')` for inputs; display with `formatEther`.
+- **Provider/Signer mixups**: Write calls need a Signer; read calls can use Provider.
+
+## Security and Production Notes
+- This is a demo/reference implementation. Before mainnet:
+  - Audit contracts and perform extensive testing
+  - Validate user inputs and rate‑limit uploads
+  - Add pagination/indexing for scalable NFT and listing queries
+  - Implement role‑based access control for admin actions
+  - Never commit private keys or secrets; use environment variables and secret managers
+
+## License
+MIT — see `LICENSE` if provided. Otherwise, treat as MIT for demo purposes.
+
